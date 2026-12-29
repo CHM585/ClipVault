@@ -12,14 +12,22 @@
 
 ---
 
-## 快速启动
+## 下载与使用
 
-### 方式一：Windows 一键安装并启动（推荐）
+### 方式一：直接下载 Windows 桌面软件（零门槛，推荐）
+
+无需安装 Python，无需安装 FFmpeg，开箱即用：
+
+1. 前往本仓库右侧的 **[Releases 发布页](https://github.com/CHM585/ClipVault/releases/latest)**，下载 **`ClipVault-v1.0.0-Windows-x64.zip`**；
+2. 将压缩包**完整解压**到任意文件夹；
+3. 双击 **`ClipVault.exe`**，即可自动打开独立的暗黑桌面窗口（程序同时驻留右下角系统托盘，右键可随时重新打开主窗口、打开视频保存目录或彻底退出）。
+
+---
+
+### 方式二：从源码运行（开发者）
 
 1. 确保已安装 Python 3.10+（可选安装 [FFmpeg](https://ffmpeg.org/) 加入系统 PATH 以支持 1080P+ 合并与 MP3 提取）。
-2. 克隆或下载本项目，双击运行 **`install_and_start.bat`** 即可自动创建虚拟环境、安装依赖并在浏览器打开 `http://127.0.0.1:8765`。
-
-### 方式二：手动运行
+2. 克隆本项目后，Windows 用户直接双击运行 **`install_and_start.bat`** 即可自动创建虚拟环境并启动；或手动执行：
 
 ```bash
 python -m venv .venv
@@ -29,10 +37,17 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
-# 如非 Windows 或本机无 Edge/Chrome，可按需安装 Chromium 内核：
-# playwright install chromium
-
+# 启动 Web 版
 uvicorn server:app --host 127.0.0.1 --port 8765
+# 或启动桌面客户端（带独立窗口与系统托盘）
+python desktop_app.py
+```
+
+### 自行打包 Windows EXE
+
+```bash
+pip install pyinstaller pillow pystray
+python build_exe.py
 ```
 
 ### 方式三：Docker 一键部署（云服务器 / NAS / Zeabur / Railway / Render）

@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -25,11 +26,31 @@ from pydantic import BaseModel
 
 from douyin_engine import douyin_service, is_douyin_target
 
-BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "static"
-DEFAULT_DOWNLOAD_DIR = BASE_DIR / "downloads"
-HISTORY_FILE = BASE_DIR / "history.json"
-CONFIG_FILE = BASE_DIR / "config.json"
+def _resolve_dirs():
+    if getattr(sys, "frozen", False):
+        exe_dir = Path(sys.executable).resolve().parent
+        meipass = Path(getattr(sys, "_MEIPASS", exe_dir))
+        res_dir = meipass if (meipass / "static").exists() else exe_dir
+        # Prefer portable folder next to ClipVault.exe when writable
+        data_dir = exe_dir / "data"
+        try:
+            data_dir.mkdir(parents=True, exist_ok=True)
+            probe = data_dir / ".write_test"
+            probe.write_text("ok", encoding="utf-8")
+            probe.unlink(missing_ok=True)
+        except Exception:
+            data_dir = Path.home() / ".clipvault"
+            data_dir.mkdir(parents=True, exist_ok=True)
+        default_dl = Path.home() / "Videos" / "ClipVault"
+        return exe_dir, res_dir, data_dir, default_dl
+    base = Path(__file__).resolve().parent
+    return base, base, base, base / "downloads"
+
+
+BASE_DIR, RESOURCE_DIR, DATA_DIR, DEFAULT_DOWNLOAD_DIR = _resolve_dirs()
+STATIC_DIR = RESOURCE_DIR / "static"
+HISTORY_FILE = DATA_DIR / "history.json"
+CONFIG_FILE = DATA_DIR / "config.json"
 
 DEFAULT_DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
@@ -95,6 +116,15 @@ def save_history(items: List[Dict[str, Any]]) -> None:
 
 
 def get_ffmpeg_path() -> Optional[str]:
+    candidates = [
+        BASE_DIR / "bin" / "ffmpeg.exe",
+        RESOURCE_DIR / "bin" / "ffmpeg.exe",
+        BASE_DIR / "bin" / "ffmpeg",
+        RESOURCE_DIR / "bin" / "ffmpeg",
+    ]
+    for c in candidates:
+        if c.exists() and c.is_file():
+            return str(c)
     return shutil.which("ffmpeg")
 
 

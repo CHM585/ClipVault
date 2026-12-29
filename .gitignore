@@ -7,10 +7,19 @@ __pycache__/
 
 # Runtime & user local data
 downloads/
+data/
+app_window_profile/
 config.json
 history.json
+runtime.json
 *.log
 *.zip
+
+# Build & bundled binaries (distributed via GitHub Releases)
+build/
+dist/
+bin/
+*.spec
 
 # OS & IDE
 .DS_Store
