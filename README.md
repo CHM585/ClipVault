@@ -47,6 +47,24 @@ docker compose up -d --build
 
 ---
 
-## 免责声明
+## 致谢
+
+ClipVault 基于以下优秀的开源项目与字体构建而成，特此致谢：
+
+| 项目 | 作者 / 组织 | 许可 | ClipVault 采用了什么 |
+| :--- | :--- | :--- | :--- |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | yt-dlp contributors | Unlicense | 全网主流视频平台与直链元数据解析及媒体下载引擎 |
+| [FastAPI](https://github.com/fastapi/fastapi) | Sebastián Ramírez | MIT | 后端异步 REST API、文件流式预览与静态页面托管 |
+| [Uvicorn](https://github.com/encode/uvicorn) | Encode | BSD-3-Clause | 轻量高性能 ASGI Web 服务运行时 |
+| [Playwright](https://github.com/microsoft/playwright-python) | Microsoft | Apache-2.0 | 驱动无头浏览器实现抖音免 Cookie 无水印原画解析 |
+| [HTTPX](https://github.com/encode/httpx) | Encode | BSD-3-Clause | 异步视频封面防盗链代理 |
+| [FFmpeg](https://ffmpeg.org/) | FFmpeg team | LGPL / GPL | 高清音视频流无损合并封装（MP4）及 MP3 / M4A 音频提取 |
+| [Inter](https://github.com/rsms/inter) / [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC) / [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | Rasmus Andersson / Google / JetBrains | SIL OFL 1.1 | 网页界面英文、中文与等宽参数信息字体 |
+
+ClipVault 是一款独立的第三方开源工具。它与抖音（字节跳动）、Bilibili、YouTube（Google）、TikTok、X、Instagram 或任何其他提及的公司及平台均无关联，亦未获得其认可或赞助。上述公司和平台的名称与标志均归其各自所有者所有。
 
 本项目仅供个人学习、研究与合理备份公开媒体资料使用，请遵守各视频平台服务条款及相关法律法规。
+
+## 许可
+
+MIT — 请参阅 [LICENSE](./LICENSE)。
