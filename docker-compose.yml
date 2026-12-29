@@ -1,0 +1,11 @@
+services:
+  clipvault:
+    build: .
+    container_name: clipvault
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./downloads:/app/downloads
+    environment:
+      - PORT=8765
